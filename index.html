@@ -6,6 +6,12 @@
     <title>Brand Scale Distribution | E-Commerce Growth Partners</title>
     <meta name="description" content="We help brands scale on Amazon, Walmart, and major e-commerce platforms. Warehouse-direct distribution with proven results.">
     
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+    
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +19,26 @@
     
     <style>
         :root {
+            /* Brand Scale Distribution Colors */
+            --brand-dark-blue: #1E3A5F;
+            --brand-blue: #2E78B7;
+            --brand-light-blue: #7FBCE5;
+            --brand-orange: #F7941D;
+            --brand-gray: #6B7280;
+            
+            /* Theme Colors */
             --bg-primary: #0a0a0f;
             --bg-secondary: #12121a;
             --bg-card: #1a1a24;
-            --accent: #00d4ff;
-            --accent-glow: rgba(0, 212, 255, 0.15);
-            --accent-secondary: #7c3aed;
+            --accent: var(--brand-orange);
+            --accent-glow: rgba(247, 148, 29, 0.15);
+            --accent-secondary: var(--brand-blue);
             --text-primary: #ffffff;
             --text-secondary: #a0a0b0;
             --text-muted: #6b6b7b;
             --border: rgba(255, 255, 255, 0.08);
-            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
-            --gradient-2: linear-gradient(180deg, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            --gradient-1: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-blue) 100%);
+            --gradient-2: linear-gradient(135deg, var(--brand-dark-blue) 0%, var(--brand-blue) 100%);
         }
 
         * {
@@ -69,7 +83,7 @@
             left: 0;
             right: 0;
             z-index: 1000;
-            padding: 20px 0;
+            padding: 16px 0;
             background: rgba(10, 10, 15, 0.8);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
@@ -82,30 +96,13 @@
         }
 
         .logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 10px;
         }
 
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--gradient-1);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        .logo span {
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .logo img {
+            height: 120px;
+            width: auto;
         }
 
         .nav-links {
@@ -122,7 +119,7 @@
         }
 
         .nav-links a:hover {
-            color: var(--accent);
+            color: var(--brand-orange);
         }
 
         .nav-cta {
@@ -135,7 +132,7 @@
 
         .nav-cta:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(247, 148, 29, 0.3);
         }
 
         /* Hero Section */
@@ -152,8 +149,8 @@
             position: absolute;
             inset: 0;
             background: 
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 212, 255, 0.15), transparent),
-                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(124, 58, 237, 0.1), transparent);
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(247, 148, 29, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(46, 120, 183, 0.1), transparent);
             pointer-events: none;
         }
 
@@ -250,7 +247,7 @@
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(247, 148, 29, 0.3);
         }
 
         .btn-secondary {
@@ -261,7 +258,7 @@
 
         .btn-secondary:hover {
             background: var(--bg-card);
-            border-color: var(--accent);
+            border-color: var(--brand-orange);
         }
 
         @keyframes fadeInUp {
@@ -275,6 +272,56 @@
             }
         }
 
+        /* Partners Section */
+        .partners {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .partners-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .partners-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px 50px;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            border-color: var(--brand-orange);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+       .partner-logo img {
+            height: 240px;
+            width: auto;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
         /* Platforms Section */
         .platforms {
             padding: 120px 0;
@@ -285,7 +332,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: var(--accent);
+            color: var(--brand-orange);
             font-weight: 600;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -297,7 +344,7 @@
             content: '';
             width: 24px;
             height: 2px;
-            background: var(--accent);
+            background: var(--brand-orange);
         }
 
         .section-title {
@@ -342,7 +389,7 @@
 
         .platform-card:hover {
             transform: translateY(-8px);
-            border-color: rgba(0, 212, 255, 0.3);
+            border-color: rgba(247, 148, 29, 0.3);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
         }
 
@@ -478,6 +525,10 @@
             padding: 32px;
         }
 
+        .testimonial-card.featured {
+            border-color: rgba(247, 148, 29, 0.3);
+        }
+
         .testimonial-card.coming-soon {
             display: flex;
             flex-direction: column;
@@ -489,7 +540,7 @@
         }
 
         .testimonial-stars {
-            color: #fbbf24;
+            color: var(--brand-orange);
             font-size: 1.2rem;
             margin-bottom: 16px;
         }
@@ -510,12 +561,21 @@
         .testimonial-avatar {
             width: 48px;
             height: 48px;
-            background: var(--gradient-1);
-            border-radius: 50%;
+            background: var(--bg-secondary);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: white;
+            border-radius: 4px;
         }
 
         .testimonial-info h4 {
@@ -539,7 +599,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0, 212, 255, 0.08), transparent);
+            background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(247, 148, 29, 0.08), transparent);
         }
 
         .cta-content {
@@ -576,7 +636,7 @@
             margin-bottom: 20px;
         }
 
-        .contact-info p {
+        .contact-info > p {
             color: var(--text-secondary);
             margin-bottom: 40px;
         }
@@ -651,7 +711,7 @@
         .form-group textarea:focus,
         .form-group select:focus {
             outline: none;
-            border-color: var(--accent);
+            border-color: var(--brand-orange);
         }
 
         .form-group textarea {
@@ -680,7 +740,7 @@
 
         .btn-submit:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(247, 148, 29, 0.3);
         }
 
         /* Footer */
@@ -698,16 +758,13 @@
         }
 
         .footer-logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 800;
+            display: flex;
+            align-items: center;
         }
 
-        .footer-logo span {
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .footer-logo img {
+            height: 35px;
+            width: auto;
         }
 
         .footer-links {
@@ -723,7 +780,7 @@
         }
 
         .footer-links a:hover {
-            color: var(--accent);
+            color: var(--brand-orange);
         }
 
         .footer-copyright {
@@ -791,6 +848,19 @@
                 flex-wrap: wrap;
                 justify-content: center;
             }
+
+            .partners-logos {
+                gap: 30px;
+            }
+
+            .partner-logo {
+                padding: 20px 30px;
+            }
+
+            .partner-logo img {
+                height: 120px;
+                width: auto;
+            }
         }
     </style>
 </head>
@@ -799,8 +869,7 @@
     <nav>
         <div class="container nav-content">
             <a href="#" class="logo">
-                <div class="logo-icon">📦</div>
-                <span>Brand Scale</span>
+                <img src="images/logo.png" alt="Brand Scale Distribution">
             </a>
             <ul class="nav-links">
                 <li><a href="#platforms">Platforms</a></li>
@@ -832,6 +901,20 @@
                 <div class="hero-cta">
                     <a href="#contact" class="btn btn-primary">Partner With Us</a>
                     <a href="#process" class="btn btn-secondary">See How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners">
+        <div class="container">
+            <div class="partners-header">
+                <p>Trusted By Growing Brands</p>
+            </div>
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <img src="images/shift.jpeg" alt="Shift Socks">
                 </div>
             </div>
         </div>
@@ -947,15 +1030,23 @@
             </div>
             
             <div class="testimonials-grid">
+                <div class="testimonial-card featured">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Brand Scale Distribution has been instrumental in expanding our reach across major e-commerce platforms. Their warehouse-direct approach and marketplace expertise helped us scale efficiently."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">
+                            <img src="images/shift.jpeg" alt="Shift Socks">
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Shift Socks</h4>
+                            <p>Athletic Performance Brand</p>
+                        </div>
+                    </div>
+                </div>
                 <div class="testimonial-card coming-soon">
                     <div style="font-size: 3rem; margin-bottom: 20px;">🚀</div>
                     <h3 style="margin-bottom: 12px;">Your Brand Here</h3>
-                    <p style="color: var(--text-secondary);">We're currently onboarding our first brand partners. Be among the first to experience our dedicated, warehouse-direct distribution model.</p>
-                </div>
-                <div class="testimonial-card coming-soon">
-                    <div style="font-size: 3rem; margin-bottom: 20px;">📈</div>
-                    <h3 style="margin-bottom: 12px;">Case Studies Coming Soon</h3>
-                    <p style="color: var(--text-secondary);">Real testimonials and growth metrics from our partner brands will be featured here as we build our success stories together.</p>
+                    <p style="color: var(--text-secondary);">We're actively partnering with brands ready to scale. Join Shift Socks and be part of our growing success stories.</p>
                 </div>
             </div>
         </div>
@@ -986,14 +1077,14 @@
                             <div class="contact-method-icon">📧</div>
                             <div class="contact-method-text">
                                 <h4>Email Us</h4>
-                                <p>contact@brandscaledistribution.com</p>
+                                <p>brandscaledistributions@gmail.com</p>
                             </div>
                         </div>
                         <div class="contact-method">
                             <div class="contact-method-icon">📍</div>
                             <div class="contact-method-text">
                                 <h4>Warehouse Location</h4>
-                                <p>Los Angeles, California</p>
+                                <p>Southern California</p>
                             </div>
                         </div>
                         <div class="contact-method">
@@ -1050,7 +1141,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <span>Brand Scale Distribution</span>
+                    <img src="images/logo.png" alt="Brand Scale Distribution">
                 </div>
                 <ul class="footer-links">
                     <li><a href="#platforms">Platforms</a></li>
@@ -1086,11 +1177,10 @@
             const formData = new FormData(this);
             const data = Object.fromEntries(formData);
             
-            // For now, show success message (you'll want to connect this to a backend)
+            // For now, show success message (connect to Formspree later)
             alert('Thank you for your interest! We\'ll be in touch within 24 hours.');
             this.reset();
             
-            // TODO: Send data to your backend or email service
             console.log('Form submitted:', data);
         });
 
@@ -1119,7 +1209,7 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.platform-card, .process-step, .testimonial-card').forEach(el => {
+        document.querySelectorAll('.platform-card, .process-step, .testimonial-card, .partner-logo').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
             el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
